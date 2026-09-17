@@ -1,126 +1,427 @@
 ---
 ---
 
-@import "minima";
+// =====================================================================
+// Jin Xu — personal site
+// Theme: warm monochrome (ivory + terracotta accent)
+// Visual-only refresh; content unchanged.
+// =====================================================================
 
-// Global reset for all links to normal size
+// --- Palette ---------------------------------------------------------
+$bg:          #faf8f3;   // ivory
+$bg-muted:    #f2eee5;   // subtle card / hover
+$rule:        #e6ddcb;   // hairline
+$text:        #201d18;   // near-black warm
+$text-muted:  #6b6558;
+$accent:      #a8432c;   // terracotta
+$accent-soft: #c76a4f;
+
+// --- Typography ------------------------------------------------------
+$serif:  "Charter", "Iowan Old Style", "Source Serif Pro", Georgia, "Times New Roman", serif;
+$sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+$mono:   "JetBrains Mono", "SF Mono", ui-monospace, "Menlo", "Consolas", monospace;
+
+// Skip importing minima; we style from scratch to guarantee the look
+// regardless of light/dark preference.
+
+// --- Reset -----------------------------------------------------------
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: $bg;
+  color: $text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
 body {
-  font-size: 16px;
-  
-  a {
-    font-size: inherit !important;
-    font-weight: normal !important;
+  margin: 0;
+  padding: 0;
+  background: $bg;
+  color: $text;
+  font-family: $serif;
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+// Force light theme even if user prefers dark
+@media (prefers-color-scheme: dark) {
+  html, body { background: $bg; color: $text; }
+}
+
+// --- Layout ----------------------------------------------------------
+.wrapper,
+.page-content .wrapper,
+main .wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page-content {
+  padding: 48px 0 96px;
+}
+
+// --- Header ----------------------------------------------------------
+.site-header {
+  border-top: none;
+  border-bottom: 1px solid $rule;
+  background: $bg;
+  min-height: auto;
+  padding: 20px 0;
+
+  .wrapper {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
   }
 }
 
-// Fix homepage README list items - make them smaller
-.home {
-  .page-content {
-    ul {
-      li {
-        font-size: 14px !important;  // Smaller than body text
-        line-height: 1.5;
-        margin-bottom: 0.5rem;  // Less spacing
-        
-        a {
-          font-size: 14px !important;  // Match list item size
-          font-weight: normal !important;
+.site-title,
+.site-title:visited {
+  font-family: $serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: $text;
+  text-decoration: none;
+  line-height: 1;
+
+  &:hover { color: $accent; }
+}
+
+.site-nav {
+  float: none;
+  line-height: 1;
+  background: transparent;
+  border: none;
+
+  .nav-trigger,
+  .menu-icon { display: none; }
+
+  .trigger {
+    display: flex;
+    gap: 20px;
+  }
+
+  .page-link,
+  .page-link:visited {
+    font-family: $sans;
+    font-size: 14px;
+    color: $text-muted;
+    text-decoration: none;
+    line-height: 1;
+    letter-spacing: 0.02em;
+
+    &:hover { color: $accent; }
+  }
+}
+
+// --- Typography scale -------------------------------------------------
+h1, h2, h3, h4, h5, h6 {
+  font-family: $serif;
+  color: $text;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin: 2.4em 0 0.6em;
+}
+
+h1 { font-size: 34px; margin-top: 0.2em; }
+h2 {
+  font-size: 22px;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid $rule;
+}
+h3 { font-size: 18px; color: $text; }
+h4 { font-size: 16px; color: $text-muted; }
+
+p {
+  margin: 0 0 1.1em;
+}
+
+// --- Links -----------------------------------------------------------
+a,
+a:visited {
+  color: $accent;
+  text-decoration: none;
+  border-bottom: 1px solid rgba($accent, 0.25);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+  color: $accent-soft;
+  border-bottom-color: $accent-soft;
+}
+
+// --- Lists -----------------------------------------------------------
+// Level 1: filled disc, full-size text
+// Level 2: en-dash, muted, indented
+// Level 3+: hollow circle, more muted
+ul, ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.2em;
+  list-style-type: disc;
+}
+
+li {
+  margin-bottom: 0.5em;
+  padding-left: 0.15em;
+
+  &::marker { color: $accent; }
+
+  // Nested list
+  ul, ol {
+    margin-top: 0.5em;
+    margin-bottom: 0.6em;
+    padding-left: 1.6em;
+    list-style-type: none;
+
+    > li {
+      position: relative;
+      color: $text-muted;
+      margin-bottom: 0.35em;
+      padding-left: 0.2em;
+
+      &::before {
+        content: "\2013"; // en-dash
+        position: absolute;
+        left: -1.1em;
+        color: $text-muted;
+        font-weight: 400;
+      }
+
+      &::marker { content: none; }
+
+      // Level 3
+      ul, ol {
+        margin-top: 0.35em;
+        padding-left: 1.4em;
+
+        > li::before {
+          content: "\25E6"; // hollow circle
+          font-size: 0.85em;
+          left: -1em;
+          top: 0.05em;
         }
       }
-    }
-    
-    // First level lists specifically
-    > ul > li {
-      font-size: 14px !important;
+
+      // Links inside nested list stay accent-colored
+      a { color: $accent; }
     }
   }
 }
 
-// Fix blog post list
+// --- Code ------------------------------------------------------------
+code, pre, kbd, tt {
+  font-family: $mono;
+  font-size: 0.88em;
+}
+
+code {
+  background: $bg-muted;
+  border: 1px solid $rule;
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+}
+
+pre {
+  background: $bg-muted;
+  border: 1px solid $rule;
+  border-radius: 4px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  line-height: 1.55;
+
+  code {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+}
+
+// --- Blockquotes -----------------------------------------------------
+blockquote {
+  border-left: 2px solid $accent;
+  color: $text-muted;
+  font-style: italic;
+  margin: 1.2em 0;
+  padding: 0.1em 0 0.1em 1em;
+}
+
+// --- Horizontal rule -------------------------------------------------
+hr {
+  border: none;
+  border-top: 1px solid $rule;
+  margin: 2.4em 0;
+}
+
+// --- Images ----------------------------------------------------------
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+// Profile image (Minima drops it in the home page area)
+.profile-img,
+img[src*="profile"] {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 0 1.2em;
+}
+
+// --- Home ------------------------------------------------------------
+.home {
+  h1:first-child { margin-top: 0; }
+
+  ul li,
+  ul li a {
+    font-size: 16px !important;   // override old inline overrides
+    line-height: 1.65;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-top: 2.2em;
+  }
+}
+
+// Ensure list items are readable everywhere
+.page-content {
+  > .wrapper > ul,
+  > .wrapper > ol {
+    > li {
+      font-size: 17px;
+      line-height: 1.7;
+    }
+  }
+
+  ul ul,
+  ul ol,
+  ol ul,
+  ol ol {
+    li {
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+  }
+}
+
+// --- Blog / post list ------------------------------------------------
+.post-list-heading {
+  font-size: 22px !important;
+  margin-top: 2em;
+}
+
 .post-list {
   list-style: none;
   margin-left: 0;
-  
+  padding-left: 0;
+
   li {
-    font-size: 16px !important;
-    margin-bottom: 1rem;
-    
-    a {
-      font-size: 16px !important;
-      font-weight: normal !important;
-      color: #2a7ae4;
-      text-decoration: none;
-      
-      &:hover {
-        text-decoration: underline;
+    margin-bottom: 1.6em;
+
+    h3 {
+      margin: 0 0 0.15em;
+      font-size: 18px !important;
+
+      a,
+      a:visited {
+        font-size: 18px !important;
+        font-weight: 500 !important;
+        color: $text;
+        border-bottom: none;
+
+        &:hover { color: $accent; }
       }
     }
-    
+
     .post-meta {
-      font-size: 14px;
-      color: #828282;
+      font-family: $sans;
+      font-size: 13px !important;
+      color: $text-muted;
+      letter-spacing: 0.02em;
     }
   }
 }
 
-// Ensure all list items are consistent (except homepage)
-.page-content {
-  ul, ol {
-    li {
-      font-size: 16px !important;
-      line-height: 1.6;
-    }
+// --- Post ------------------------------------------------------------
+.post-header {
+  margin-bottom: 1.6em;
+
+  .post-title {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 0.3em;
+  }
+
+  .post-meta {
+    font-family: $sans;
+    font-size: 13px;
+    color: $text-muted;
+    letter-spacing: 0.02em;
   }
 }
 
-// Override for homepage to make everything smaller
-body.home {
-  .page-content {
-    font-size: 15px;  // Slightly smaller base
-    
-    h2 {
-      font-size: 1.3rem;  // Smaller headings
-      margin-top: 1.5rem;
-      margin-bottom: 0.8rem;
-    }
-    
-    ul {
-      margin-top: 0.5rem;
-      margin-bottom: 1rem;
-      
-      li {
-        font-size: 14px !important;
-        margin-bottom: 0.3rem;
-      }
-    }
-  }
+.post-content {
+  h2 { margin-top: 2em; }
 }
 
-// Specifically target Minima's homepage posts section
-.home {
-  h2.post-list-heading {
-    font-size: 1.2rem !important;  // Make "Posts" heading smaller
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+// --- Footer ----------------------------------------------------------
+.site-footer {
+  border-top: 1px solid $rule;
+  padding: 28px 0 40px;
+  background: $bg;
+  color: $text-muted;
+
+  .wrapper { max-width: 720px; }
+
+  p {
+    margin: 0;
+    font-family: $sans;
+    font-size: 13px;
+    letter-spacing: 0.02em;
   }
-  
-  .post-list {
-    li {
-      margin-bottom: 1.5rem;  // Less space between posts
-      
-      h3 {
-        font-size: 1.1rem !important;  // Smaller post titles
-        margin-bottom: 0.2rem;
-        
-        a {
-          font-size: 1.1rem !important;
-          font-weight: normal !important;
-        }
-      }
-      
-      .post-meta {
-        font-size: 0.8rem !important;  // Smaller dates
-      }
-    }
+
+  // Hide Minima's default noisy footer columns if present
+  .footer-col-wrapper,
+  .social-media-list,
+  .contact-list { display: none; }
+}
+
+// --- Selection / focus ----------------------------------------------
+::selection {
+  background: rgba($accent, 0.18);
+  color: $text;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// --- Responsive ------------------------------------------------------
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 20px; }
+  .page-content { padding: 32px 0 72px; }
+
+  .site-header .wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
-} 
+
+  .site-nav .trigger { gap: 16px; }
+}
