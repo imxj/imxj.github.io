@@ -1,9 +1,7 @@
 *  I recently joined NVIDIA as a Distinguished Engineer, where I'm developing VLSI AI Agents that leverage large language models (LLMs) to accelerate hardware design.
-*  My research interests include deep learning and information theory, [Google Scholar](https://scholar.google.com/citations?hl=en&user=kGx-ZZ8AAAAJ&view_op=list_works&sortby=pubdate).
-* Past work experiences
+*  My research interests include deep learning and information theory, applying AI to scientific domains like drug discovery and neuroscience, and LLM computer-use: AI operating the digital world the way humans do, through screens, keyboard and mouse. See [Google Scholar](https://scholar.google.com/citations?hl=en&user=kGx-ZZ8AAAAJ&view_op=list_works&sortby=pubdate).
+* Past work
   - I was a ML researcher at [Google Research](https://research.google/people/107672/) ([see selected research projects](#selected-research-projects) below)
-  - Passionate about applying AI to scientific domains like drug discovery and neuroscience.
-  - Excited about LLM computer-use: AI operating the digital world the way humans do, through screens, keyboard and mouse.
 
 ### Recent News
 - October 2026: [*Nemotron 3.5 Super*](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/), which I contributed to in post-training, was released by NVIDIA.
