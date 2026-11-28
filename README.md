@@ -6,7 +6,7 @@
   - Excited about LLM computer-use — not always the most efficient path, but a humanoid, universal way for AI to interact with the digital world.
 
 ### Recent News
-- October 2026: [*Nemotron 3.5 Super*](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/), which I helped post-train, was released by NVIDIA.
+- October 2026: [*Nemotron 3.5 Super*](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/), a model I contributed to in post-training, was released by NVIDIA.
 - May 2026: Researchers extended our earlier WDR91 work using FEP and machine learning to achieve stronger potency, a further step toward a WDR91 drug candidate, in [*An Integrated Workflow Comprising AI, Physics and Experiment: Discovery of Nanomolar-Potent Inhibitors*](https://doi.org/10.26434/chemrxiv.15002535/v2).
 - April 2026: [*Nemotron 3 Nano Omni: Efficient and Open Multimodal Intelligence*](https://arxiv.org/abs/2604.24954), a multimodal model I contributed to, was released by NVIDIA.
 
